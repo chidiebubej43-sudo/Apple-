@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple Rebrand</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">Apple</div>
+  <nav>
+    <a href="#products">Mac</a>
+    <a href="#products">iPhone</a>
+    <a href="#products">iPad</a>
+    <a href="#products">AirPods</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<!-- Hero Slider -->
+<section class="hero-slider">
+  <div class="slide active">
+    <img src="fif.jpeg" alt="iPhone 15 Pro">
+    <div class="caption">
+      <h1>iPhone 15 Pro</h1>
+      <p>The ultimate iPhone experience.</p>
+      <a href="#products" class="btn">Explore</a>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="mac.jpeg" alt="MacBook Pro">
+    <div class="caption">
+      <h1>MacBook Pro</h1>
+      <p>Power meets design.</p>
+      <a href="#products" class="btn">Explore</a>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="pad.jpeg" alt="iPad Pro">
+    <div class="caption">
+      <h1>iPad Pro</h1>
+      <p>Work and play, reimagined.</p>
+      <a href="#products" class="btn">Explore</a>
+    </div>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section class="products animate" id="products">
+  <h2>Featured Products</h2>
+  <div class="product-grid">
+    <div class="product animate">
+      <img src="fif.jpeg" alt="iPhone 15 Pro">
+      <h3>iPhone 15 Pro</h3>
+      <p>The ultimate iPhone experience.</p>
+    </div>
+    <div class="product animate">
+      <img src="mac.jpeg" alt="MacBook Pro">
+      <h3>MacBook Pro</h3>
+      <p>Power meets design.</p>
+    </div>
+    <div class="product animate">
+      <img src="pod.jpeg" alt="AirPods Pro">
+      <h3>AirPods Pro</h3>
+      <p>Immersive sound, everywhere.</p>
+    </div>
+    <div class="product animate">
+      <img src="pad.jpeg" alt="iPad Pro">
+      <h3>iPad Pro</h3>
+      <p>Work and play, reimagined.</p>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about animate" id="about">
+  <h2>Why Choose Apple?</h2>
+  <p>Our technology is designed to empower your creativity and productivity. Sleek design, powerful performance, and unmatched ecosystem integration.</p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Apple Inc. All rights reserved.</p>
+  <nav>
+    <a href="#">Privacy</a> | 
+    <a href="#">Terms</a> | 
+    <a href="#">Contact</a>
+  </nav>
+</footer>
+
+<!-- Back to Top Button -->
+<a href="#" id="backToTop">↑</a>
+
+<!-- Scripts -->
+<script>
+  // Hero Slider
+  const slides = document.querySelectorAll('.hero-slider .slide');
+  let currentSlide = 0;
+  function nextSlide() {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }
+  setInterval(nextSlide, 5000);
+
+  // Scroll Animations
+  const animateElements = document.querySelectorAll('.animate');
+  function animateOnScroll() {
+    const triggerBottom = window.innerHeight * 0.85;
+    animateElements.forEach(el => {
+      const elementTop = el.getBoundingClientRect().top;
+      if(elementTop < triggerBottom) {
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', animateOnScroll);
+  window.addEventListener('load', animateOnScroll);
+
+  // Shrinking Header
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 50){
+      header.classList.add('shrink');
+    } else {
+      header.classList.remove('shrink');
+    }
+  });
+
+  // Back to Top Button
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 300){
+      backToTop.style.display = 'block';
+    } else {
+      backToTop.style.display = 'none';
+    }
+  });
+
+  // Smooth Section Scrolling
+  const navLinks = document.querySelectorAll('header nav a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href').substring(1);
+      const targetSection = document.getElementById(targetId);
+      targetSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
